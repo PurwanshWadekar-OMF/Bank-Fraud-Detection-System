@@ -62,4 +62,5 @@ public class AccountController {
         accountService.creditBalance(accountNumber, amount);
         return ResponseEntity.ok("Balance Credited Successfully");
     }
+
 }

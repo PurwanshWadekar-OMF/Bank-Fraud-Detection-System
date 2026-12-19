@@ -32,5 +32,5 @@ public class CreateAccountRequest {
 
     @NotNull(message = "Initial deposit is required")
     @Positive
-    private BigDecimal intialBalance;
+    private BigDecimal intialDeposit;
 }
