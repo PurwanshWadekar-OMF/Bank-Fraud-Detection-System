@@ -42,6 +42,7 @@ public class AccountService {
         return mapToResponse(savedAccount);
     }
 
+
     private String generateAccountNumber() {
         String accountNumber;
         do{
@@ -66,13 +67,27 @@ public class AccountService {
         return response;
     }
 
-    public @Nullable AccountResponse getAccount(String accountNumber) {
+
+    public AccountResponse getAccount(String accountNumber){
+        Account account = accountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(()->new RuntimeException("Account not found"));
+        return mapToResponse(account);
     }
 
     public @Nullable BigDecimal getBalance(String accountNumber) {
+        Account account = accountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(()->new RuntimeException("Account not found"));
+        return account.getBalance();
     }
 
     public void blockAccount(String accountNumber) {
+        log.info("Blocking the Account: {}",accountNumber);
+        Account account = accountRepository.findByAccountNumber(accountNumber)
+                .orElseThrow(()->new RuntimeException("Account not found"));
+        account.setStatus(AccountStatus.BLOCKED);
+        accountRepository.save(account);
+        log.info("Account Blocked: {}", accountNumber);
+
     }
 
     public void deductBalance(String accountNumber, BigDecimal amount) {
